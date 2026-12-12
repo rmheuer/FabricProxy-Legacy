@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ServerLoginPacketListenerImplMixin {
   @Shadow @Final private Connection connection;
 
-  @Shadow private GameProfile authenticatedProfile;
+  @Shadow private GameProfile resolvedUserProfile;
 
   @Inject(method = "handleHello", at = @At(value = "TAIL"))
   private void initUuid(ServerboundHelloPacket packet, CallbackInfo ci) {
@@ -37,10 +37,10 @@ public abstract class ServerLoginPacketListenerImplMixin {
     }
 
     PropertyMap properties = new PropertyMap(propertiesMap);
-    this.authenticatedProfile =
+    this.resolvedUserProfile =
         new GameProfile(
             ((BungeeClientConnection) connection).fabricProxy$getSpoofedUUID(),
-            this.authenticatedProfile.name(),
+            this.resolvedUserProfile.name(),
             properties);
   }
 
